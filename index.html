@@ -69,7 +69,7 @@ button{
 
 .cake{
  font-size:75px;
- animation:bounce 2s infinite
+ animation:bounce 2s infinite;
 }
 
 @keyframes bounce{
@@ -119,7 +119,7 @@ button{
 @keyframes float{
  to{
   transform:translateY(-110vh) rotate(360deg);
-  opacity:0
+  opacity:0;
  }
 }
 
@@ -144,7 +144,7 @@ footer{
 <body>
 
 <!-- BACKGROUND MUSIC -->
-<audio id="bgMusic" loop>
+<audio id="bgMusic" autoplay loop preload="auto">
  <source src="music.mp3" type="audio/mpeg">
 </audio>
 
@@ -153,6 +153,7 @@ footer{
 <h1>Happy Birthday 🎂</h1>
 <h2>For Azza 💗</h2>
 <div class="cake">🎂</div>
+
 <p>
 Today is not just another day...
 Today is the day someone special came into this world.
@@ -174,6 +175,7 @@ Open Your Surprise 💌
 <section id="sorry" class="hidden">
 <div class="heart">🥺</div>
 <h1>I'm Truly Sorry</h1>
+
 <div class="card">
 <p>
 I know that sometimes words and actions
@@ -191,6 +193,7 @@ but my apology comes from my heart.
 I don't expect you to forget everything.
 I just hope you can forgive me.
 </p>
+
 <button onclick="show('flower')">
 One More Thing 🌹
 </button>
@@ -200,6 +203,7 @@ One More Thing 🌹
 <section id="flower" class="hidden">
 <div class="flower">🌹</div>
 <h1>A Flower For You</h1>
+
 <p>
 If I could give you one thing in this world,
 I would give you the ability to see yourself
@@ -207,6 +211,7 @@ through my eyes.
 
 Then you would understand how special you are. ❤️
 </p>
+
 <button onclick="show('gift')">
 Your Little Gift 🎁
 </button>
@@ -219,10 +224,12 @@ Your Little Gift 🎁
 
 <div id="giftMessage" class="hidden">
 <h2>You Are Precious ❤️</h2>
+
 <p>
 No expensive gift could ever express
 how much I wish you happiness.
 </p>
+
 <button onclick="show('question')">
 Last Question 🥺
 </button>
@@ -271,20 +278,41 @@ With all my heart... ❤️
 
 <script>
 
+/* MUSIC */
+
+const music = document.getElementById("bgMusic");
+
+music.volume = 0.7;
+
+function startMusic(){
+ music.play().catch(()=>{
+  console.log("Waiting for user interaction");
+ });
+}
+
+/* TRY AUTOPLAY ON PAGE LOAD */
+
+window.addEventListener("load",()=>{
+ startMusic();
+});
+
+/* FIRST USER INTERACTION */
+
+document.addEventListener("click",()=>{
+ startMusic();
+},{once:true});
+
+/* LETTER */
+
 const letterText =
 "Dear Azza ❤️\n\nOn your birthday, I wanted to give you something different.\n\nNot just a birthday wish, but a little piece of my heart.\n\nI know I made mistakes, and I am truly sorry.\n\nI hope this little surprise makes you smile today.\n\nYou deserve the happiest birthday ever. 💗";
 
 let typingStarted = false;
 
-/* START MUSIC WHEN OPENING SURPRISE */
+/* START SURPRISE */
 
 function startSurprise(){
- const music = document.getElementById("bgMusic");
-
- music.play().catch(error=>{
-  console.log("Music playback error:",error);
- });
-
+ startMusic();
  show("letter");
 }
 
@@ -358,7 +386,6 @@ function createHeart(){
  [Math.floor(Math.random()*5)];
 
  h.style.left=Math.random()*100+"vw";
-
  h.style.fontSize=(15+Math.random()*25)+"px";
 
  document.body.appendChild(h);
@@ -371,7 +398,6 @@ setInterval(createHeart,450);
 /* STARS */
 
 for(let i=0;i<35;i++){
-
  const s=document.createElement("div");
 
  s.className="stars";
@@ -379,7 +405,6 @@ for(let i=0;i<35;i++){
 
  s.style.left=Math.random()*100+"vw";
  s.style.top=Math.random()*100+"vh";
-
  s.style.animationDelay=Math.random()*3+"s";
 
  document.body.appendChild(s);

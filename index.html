@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Azza ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:radial-gradient(circle at top,#71304e,#160b1b 75%);
+ color:white;
+ font-family:Georgia,serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+
+section{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:25px;
+ position:relative;
+}
+
+h1{
+ color:#ffc0da;
+ font-size:38px;
+ text-shadow:0 0 20px #ff4c9b;
+ animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+ to{text-shadow:0 0 40px #ff1685}
+}
+
+p{
+ line-height:1.9;
+ font-size:18px;
+ max-width:390px;
+ color:#ffe4ef;
+}
+
+button{
+ background:linear-gradient(45deg,#ff398b,#a72d65);
+ color:white;
+ border:0;
+ padding:15px 27px;
+ border-radius:35px;
+ font-size:16px;
+ margin:12px;
+ box-shadow:0 0 20px #ff438c;
+ cursor:pointer;
+}
+
+.heart{
+ font-size:55px;
+ animation:beat 1s infinite;
+}
+
+@keyframes beat{
+ 50%{transform:scale(1.3)}
+}
+
+.cake{
+ font-size:75px;
+ animation:bounce 2s infinite
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-15px)}
+}
+
+.card{
+ background:#ffffff12;
+ border:1px solid #ff9cc9;
+ border-radius:20px;
+ padding:25px;
+ max-width:420px;
+ width:100%;
+ box-shadow:0 0 25px #ff4b8c33;
+}
+
+#typing{
+ min-height:180px;
+ white-space:pre-line;
+}
+
+.hidden{display:none}
+
+.flower{
+ font-size:85px;
+ animation:flower 3s infinite;
+}
+
+@keyframes flower{
+ 50%{transform:rotate(10deg) scale(1.15)}
+}
+
+.gift{
+ font-size:85px;
+ cursor:pointer;
+ animation:bounce 1.5s infinite;
+}
+
+.floating{
+ position:fixed;
+ bottom:-40px;
+ animation:float 8s linear forwards;
+ pointer-events:none;
+ z-index:10;
+}
+
+@keyframes float{
+ to{
+  transform:translateY(-110vh) rotate(360deg);
+  opacity:0
+ }
+}
+
+.stars{
+ position:fixed;
+ color:white;
+ animation:twinkle 2s infinite alternate;
+ pointer-events:none;
+}
+
+@keyframes twinkle{
+ to{opacity:.2;transform:scale(1.5)}
+}
+
+footer{
+ color:#ffb6d5;
+ margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<section id="home">
+<div class="heart">❤️</div>
+<h1>Happy Birthday 🎂</h1>
+<h2>For Azza 💗</h2>
+<div class="cake">🎂</div>
+<p>
+Today is not just another day...
+Today is the day someone special came into this world.
+</p>
+
+<button onclick="startSurprise()">
+Open Your Surprise 💌
+</button>
+</section>
+
+<section id="letter" class="hidden">
+<div class="card">
+<h1>A Letter For You 💌</h1>
+<p id="typing"></p>
+<button onclick="show('sorry')">Continue ❤️</button>
+</div>
+</section>
+
+<section id="sorry" class="hidden">
+<div class="heart">🥺</div>
+<h1>I'm Truly Sorry</h1>
+<div class="card">
+<p>
+I know that sometimes words and actions
+can hurt more than we imagine.
+
+I wish I could go back and change
+the moments that made you sad.
+
+I never wanted to be the reason
+behind your tears.
+
+I'm not perfect, and I make mistakes,
+but my apology comes from my heart.
+
+I don't expect you to forget everything.
+I just hope you can forgive me.
+</p>
+<button onclick="show('flower')">
+One More Thing 🌹
+</button>
+</div>
+</section>
+
+<section id="flower" class="hidden">
+<div class="flower">🌹</div>
+<h1>A Flower For You</h1>
+<p>
+If I could give you one thing in this world,
+I would give you the ability to see yourself
+through my eyes.
+
+Then you would understand how special you are. ❤️
+</p>
+<button onclick="show('gift')">
+Your Little Gift 🎁
+</button>
+</section>
+
+<section id="gift" class="hidden">
+<h1>A Little Surprise 🎁</h1>
+<div class="gift" onclick="openGift()">🎁</div>
+<p>Tap the gift to open it 💗</p>
+
+<div id="giftMessage" class="hidden">
+<h2>You Are Precious ❤️</h2>
+<p>
+No expensive gift could ever express
+how much I wish you happiness.
+</p>
+<button onclick="show('question')">
+Last Question 🥺
+</button>
+</div>
+</section>
+
+<section id="question" class="hidden">
+<div class="heart">❤️</div>
+<h1>One Last Question...</h1>
+
+<div class="card">
+<p>
+I know I can't change the past,
+but I would love the chance
+to make better memories with you.
+
+Would you give me another chance?
+</p>
+
+<button onclick="yes()">Yes ❤️</button>
+<button onclick="maybe()">I Need Time 🥺</button>
+
+<div id="response"></div>
+</div>
+</section>
+
+<section id="final" class="hidden">
+<div class="heart">💗</div>
+<h1>Happy Birthday, Azza!</h1>
+
+<p>
+Whatever happens, I sincerely wish you
+a beautiful life full of happiness,
+success, love and unforgettable moments.
+
+Thank you for being you.
+
+You deserve all the beautiful things
+this world has to offer.
+
+With all my heart... ❤️
+</p>
+
+<h2>Forever wishing you happiness 🌹</h2>
+</section>
+
+<script>
+
+const letterText =
+"Dear Azza ❤️\n\nOn your birthday, I wanted to give you something different.\n\nNot just a birthday wish, but a little piece of my heart.\n\nI know I made mistakes, and I am truly sorry.\n\nI hope this little surprise makes you smile today.\n\nYou deserve the happiest birthday ever. 💗";
+
+let typingStarted = false;
+
+/* START MUSIC WHEN OPENING SURPRISE */
+
+function startSurprise(){
+ const music = document.getElementById("bgMusic");
+
+ music.play().catch(error=>{
+  console.log("Music playback error:",error);
+ });
+
+ show("letter");
+}
+
+/* NAVIGATION */
+
+function show(id){
+ document.querySelectorAll("section").forEach(s=>{
+  s.classList.add("hidden");
+ });
+
+ document.getElementById(id).classList.remove("hidden");
+
+ if(id==="letter") typeLetter();
+
+ window.scrollTo(0,0);
+}
+
+/* TYPING EFFECT */
+
+function typeLetter(){
+ if(typingStarted)return;
+
+ typingStarted=true;
+
+ let i=0;
+ const el=document.getElementById("typing");
+
+ function write(){
+  if(i<letterText.length){
+   el.textContent+=letterText.charAt(i++);
+   setTimeout(write,35);
+  }
+ }
+
+ write();
+}
+
+/* OPEN GIFT */
+
+function openGift(){
+ document.querySelector(".gift").textContent="💝";
+
+ document.getElementById("giftMessage")
+ .classList.remove("hidden");
+}
+
+/* YES ANSWER */
+
+function yes(){
+ document.getElementById("response").innerHTML=
+ "<h2 style='color:#ffb6d5'>Thank you for hearing my heart ❤️</h2>";
+
+ setTimeout(()=>show("final"),2500);
+}
+
+/* NEED TIME ANSWER */
+
+function maybe(){
+ document.getElementById("response").innerHTML=
+ "<p>I understand. Take all the time you need. I respect your feelings. ❤️</p>";
+}
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+ const h=document.createElement("div");
+
+ h.className="floating";
+
+ h.textContent=["❤️","💕","💗","✨","🌹"]
+ [Math.floor(Math.random()*5)];
+
+ h.style.left=Math.random()*100+"vw";
+
+ h.style.fontSize=(15+Math.random()*25)+"px";
+
+ document.body.appendChild(h);
+
+ setTimeout(()=>h.remove(),8000);
+}
+
+setInterval(createHeart,450);
+
+/* STARS */
+
+for(let i=0;i<35;i++){
+
+ const s=document.createElement("div");
+
+ s.className="stars";
+ s.textContent="✦";
+
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+
+ s.style.animationDelay=Math.random()*3+"s";
+
+ document.body.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>
